@@ -1,0 +1,463 @@
+/* --- Global Reset & B&W Modern Theme --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+html {
+    font-size: 75%; /* Scales your entire site down by exactly 20% globally */
+}
+body {
+    background-color: #ffffff;
+    color: #111111;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- Rigid Header Navigation Bar --- */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding:  20px 60px;
+    background: #ffffff;
+    z-index: 1000;
+    /* Solid crisp line under the logo name and menu items */
+    border-bottom: 2px solid #111111;
+}
+.logo {
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    color: #111111;
+    text-decoration: none;
+}
+nav {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+nav a {
+    text-decoration: none;
+    color: #666666;
+    font-weight: 500;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 5px 0;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s ease;
+}
+nav a:hover, nav a.active {
+    color: #000000;
+    border-bottom: 2px solid #000000;
+}
+
+/* --- Dynamic Layout Viewports --- */
+.page {
+    display: none; /* Hidden by default */
+    padding: 110px 60px 60px 60px;
+    min-height: 100vh;
+    max-width: 1700px;
+    margin: 0 auto;
+}
+.page:target, .page.default-view {
+    display: block;
+}
+body:has(.page:target:not(#home)) .page.default-view {
+    display: none;
+}
+
+/* --- Split Layout Image & Dark Profile Block --- */
+.page.full-width-override {
+    padding: var(--header-height, 66px) 0 0 0; /* Sits flush under the taskbar */
+    max-width: none;
+    margin: 0;
+}
+.home-split-container {
+    display: flex;
+    flex-wrap: wrap;
+    min-height: calc(100vh - var(--header-height, 66px));
+    width: 100%;
+}
+.home-left-hero {
+    flex: 1 1 65%;
+    min-height: calc(100vh - var(--header-height, 66px));
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding: 60px;
+    position: relative;
+    box-sizing: border-box;
+}
+.home-left-hero h1,
+.hero-main-title,
+.hero-sub-tags {
+    color: #ffffff !important;
+    text-align: left !important;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8) !important;
+}
+.hero-main-title {
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 12px;
+}
+.hero-sub-tags {
+    font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+    font-weight: 400;
+}
+
+/* --- Right Side Dark Slate Profile Column Container --- */
+.home-right-profile {
+    flex: 1 1 35%;
+    background-color: #26292e;
+    color: #ffffff;
+    padding: 40px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+}
+.profile-inner-content {
+    width: 100% !important;
+    max-width: 380px !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+}
+.profile-avatar-container {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    margin: 0 auto 25px auto !important;
+}
+.home-right-profile img {
+    width: 240px !important;
+    height: auto !important;
+    max-width: 85% !important;
+    border-radius: 8px !important;
+    border: 1px solid #e0e0e0 !important;
+    display: block !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    margin-bottom: 30px !important;
+}
+.profile-bio-text {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: #ffffff;
+    text-align: left !important;
+    width: 100%;
+}
+
+/* Responsive safety parameters collapsing column down on mobile */
+@media(max-width: 1024px) {
+    header {
+        flex-direction: column !important;
+        padding: 15px 20px !important;
+        gap: 10px !important;
+    }
+    nav {
+        gap: 15px !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        width: 100% !important;
+    }
+    .page {
+        padding-top: 150px !important;
+    }
+    .page.full-width-override {
+        padding-top: var(--header-height, 110px) !important;
+    }
+    .home-left-hero,
+    .home-right-profile {
+        flex-basis: 100%;
+    }
+}
+
+/* --- Resume Scroll Hint --- */
+.scroll-hint-text {
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #888888;
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+/* --- Horizontal Scrolling Resume Canvas --- */
+.resume-scroll-row {
+    display: flex;
+    flex-direction: row;
+    gap: 40px;
+    overflow-x: auto;
+    padding-bottom: 20px;
+    width: 100%;
+    scroll-snap-type: x mandatory;
+}
+.resume-scroll-row img {
+    width: 100%;
+    max-width: 620px;          /* to change size of resume pic */
+    height: auto;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+/* --- Inside Project Detail Sheet View --- */
+.back-btn {
+    display: inline-block;
+    background: #000000;
+    color: #ffffff;
+    padding: 10px 20px;
+    text-decoration: none;
+    margin-bottom: 30px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.back-btn:hover {
+    background: #333333;
+}
+.detail-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    max-width: 1800px;
+    margin: 0;
+}
+.detail-text h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 30px;
+    margin-bottom: 10px;
+    color: #111111;
+}
+.detail-text p {
+    color: #444444;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+/* --- Side-by-Side Images Row Layout --- */
+.side-by-side-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 15px;
+    margin-bottom: 25px;
+    width: 100%;
+}
+.side-by-side-row img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    object-fit: cover;
+    border: 1px solid #e0e0e0;
+}
+@media(max-width: 600px) {
+    .side-by-side-row {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+}
+
+/* --- Video Component Styling --- */
+.portfolio-video {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    object-fit: cover;
+    background-color: #000000;
+}
+
+/* --- Headers & Input Elements --- */
+h2.section-title {
+    font-size: 2.8rem;
+    font-weight: 500;
+    margin-bottom: 40px;
+    letter-spacing: -0.5px;
+}
+form {
+    max-width: 600px;
+    margin-top: 20px;
+}
+input, textarea {
+    width: 100%;
+    padding: 16px;
+    margin-bottom: 20px;
+    border: 1px solid #cccccc;
+    font-size: 1rem;
+    outline: none;
+}
+input:focus, textarea:focus {
+    border-color: #000000;
+}
+.submit-btn {
+    background: #000000;
+    color: #ffffff;
+    padding: 14px 32px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* --- Contact Footer & Social Circles --- */
+.contact-details-footer {
+    margin-top: 40px;
+    max-width: 600px;
+    font-size: 1.05rem;
+    color: #333333;
+}
+.contact-details-footer p {
+    margin-bottom: 10px;
+}
+.social-circles-container {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+.social-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid #111111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    transition: all 0.2s ease;
+}
+.social-circle svg {
+    width: 20px;
+    height: 20px;
+    fill: #111111;
+    transition: fill 0.2s ease;
+}
+.social-circle:hover {
+    background: #111111;
+}
+.social-circle:hover svg {
+    fill: #ffffff;
+}
+
+/* --- Clean Portfolio Card Lists (2 Per Row) --- */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 50px;
+    margin-top: 40px;
+}
+.project-card-media {
+    width: 100%;
+    height: 380px;
+    overflow: hidden;
+}
+@media(max-width: 900px) {
+    .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    .project-card-media {
+        height: 280px;
+    }
+}
+.project-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #ffffff;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.project-card:hover {
+    border-color: #000000;
+    transform: translateY(-2px);
+}
+.project-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: filter 0.2s ease;
+}
+.project-card-info {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+.project-card-info h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #111111;
+    margin-bottom: 10px;
+}
+.project-card-summary {
+    font-size: 0.95rem;
+    color: #555555;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    flex-grow: 1;
+}
+.view-details-btn {
+    display: inline-block;
+    text-align: center;
+    background: #000000;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    padding: 12px 24px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 2px;
+    transition: background 0.2s ease;
+}
+.view-details-btn:hover {
+    background: #333333;
+}
+
+/* --- design report Action Buttons --- */
+.report-button-container {
+    margin-top: 50px;
+    margin-bottom: 20px;
+    width: 100%;
+}
+.report-action-btn {
+    display: inline-block;
+    background: #000000;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    padding: 16px 32px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 2px;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+.report-action-btn:hover {
+    background: #333333;
+    transform: translateY(-1px);
+}
